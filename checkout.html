@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xác nhận đơn demo - Quoc Minh Computer</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"><link href="assets/css/style.css" rel="stylesheet"></head><body><header class="site-header text-white py-3">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <a href="index.html" class="text-decoration-none brand-logo">
+                <h1 class="h4 mb-0 text-danger fw-bold">QUOC MINH COMPUTER</h1>
+            </a>
+
+            <nav class="nav-menu d-flex align-items-center flex-wrap gap-1">
+                <a href="index.html" class="nav-link-item text-white text-decoration-none px-3 py-1">Trang Chủ</a>
+                <a href="linhkien.html" class="nav-link-item text-white text-decoration-none px-3 py-1 active">Laptop &amp; Phụ kiện</a>
+                <a href="pcbuildsan.html" class="nav-link-item text-white text-decoration-none px-3 py-1">PC Build Sẵn</a>
+                <a href="lienhe.html" class="nav-link-item text-white text-decoration-none px-3 py-1">Liên Hệ</a>
+
+                <button type="button" id="openCartBtn" class="btn btn-light btn-sm ms-2 px-3 fw-bold position-relative">
+                    Giỏ Hàng
+                    <span class="badge bg-danger ms-1 cart-count-badge" style="display: none;">0</span>
+                </button>
+
+                <div id="authNavArea" class="ms-2">
+                    <a href="login.html" class="btn btn-outline-danger btn-sm px-3 fw-bold">Đăng Nhập</a>
+                </div>
+            <a href="orders.html" class="nav-link-item text-white text-decoration-none px-3 py-1">Đơn demo</a></nav>
+        </div>
+    </header><main class="container my-5"><h1 class="h2 fw-bold mb-4">Xác nhận đơn demo</h1><p class="demo-note">Chỉ dùng thông tin giả. Đơn lưu trên trình duyệt, chưa gửi cửa hàng hoặc thanh toán. Bài demo miễn phí giao; USD và VND tính riêng.</p><div class="checkout-layout"><section class="checkout-panel"><form id="checkout-form"><label class="form-label" for="recipient-name">Họ tên</label><input id="recipient-name" class="form-control mb-3" minlength="2" maxlength="60" autocomplete="name" required><label for="recipient-email" class="form-label">Email nhận đơn</label><input id="recipient-email" class="form-control mb-3" type="email" maxlength="120" autocomplete="email" required><label class="form-label" for="recipient-phone">Điện thoại</label><input id="recipient-phone" class="form-control mb-3" type="tel" autocomplete="tel" required><label for="recipient-address" class="form-label">Địa chỉ demo</label><input id="recipient-address" class="form-control mb-4" minlength="10" maxlength="200" autocomplete="street-address" required><button id="place-order" class="btn btn-danger" type="submit" disabled>Lưu đơn demo</button><a id="checkout-login" href="login.html?next=checkout.html" class="btn btn-outline-dark" hidden>Đăng nhập</a><p id="checkout-message" class="text-danger mt-3" role="status" aria-live="polite"></p></form></section><aside class="checkout-panel"><h2 class="h5">Giỏ hàng</h2><div id="checkout-items"></div><p class="border-top pt-3">Tổng: <strong id="checkout-total">—</strong></p><button id="reload-checkout" class="btn btn-outline-dark" type="button">Kiểm tra lại</button></aside></div></main><footer class="site-footer text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-1 fw-bold text-danger">QUOC MINH COMPUTER</p>
+            <p class="mb-0 small text-secondary">© 2026 Quoc Minh Computer - Quận 10, TP. Hồ Chí Minh. Tất cả các quyền được bảo lưu.</p>
+        </div>
+    </footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script><script src="assets/js/storage.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/checkout.js"></script></body></html>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pc-1",
+    "name": "PC Gaming Intel i5 12400F | RTX 5050 8GB | RAM 16GB",
+    "price": 13990000,
+    "image": "assets/images/product-placeholder.svg",
+    "currency": "VND",
+    "maxQty": 99
+  },
+  {
+    "id": "pc-2",
+    "name": "PC Gaming Meow RTX 5060 8G | Intel Core i5 12400F",
+    "price": 17990000,
+    "image": "assets/images/pcgamingmeow.png",
+    "currency": "VND",
+    "maxQty": 99
+  },
+  {
+    "id": "pc-3",
+    "name": "PC Gaming White Edition | Core i5 14600K | RTX 5070",
+    "price": 32500000,
+    "image": "assets/images/pcwhitei5.png",
+    "currency": "VND",
+    "maxQty": 99
+  }
+]

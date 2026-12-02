@@ -28,7 +28,7 @@ const ShopAPI = (() => {
         // Nguồn không có CPU/VGA riêng. Chỉ lấy đúng hai nhóm đang giới thiệu.
         const groups = await Promise.all(Object.keys(SHOP_CONFIG.categories).map(async category => {
             const data = await request(`category/${category}?limit=0`);
-            if (!Array.isArray(data.products)) throw new Error("API không trả về mảng products.");
+            if (!Array.isArray(data?.products)) throw new Error("API không trả về mảng products.");
             return data.products.map(validate);
         }));
         return groups.flat();
@@ -37,7 +37,9 @@ const ShopAPI = (() => {
     async function getProduct(id) {
         if (!/^[1-9]\d{0,7}$/.test(String(id))) throw new Error("ID không hợp lệ. Hãy chọn sản phẩm từ danh sách.");
         // Tải trực tiếp theo ID để refresh hoặc chia sẻ link chi tiết vẫn hoạt động.
-        return validate(await request(String(id)));
+        const product = validate(await request(String(id)));
+        if(product.id !== Number(id)) throw new Error("Nguồn trả sai ID sản phẩm.");
+        return product;
     }
     return { getProducts, getProduct };
 })();

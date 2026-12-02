@@ -61,7 +61,20 @@ async function loadDetail() {
         });
         document.title = `${product.title} - Quoc Minh Computer`;
         detailContainer.replaceChildren(view);
+        loadRelatedProducts(product);
     } catch (error) { showError(detailContainer, error, loadDetail); }
     finally { detailContainer.setAttribute("aria-busy", "false"); }
 }
 loadDetail();
+
+// Lỗi liên quan không làm mất nội dung chi tiết đã hiển thị.
+async function loadRelatedProducts(product) {
+    const box=document.getElementById('related-products');
+    box.textContent='Đang tải sản phẩm liên quan...';
+    try {
+        const products=await ShopAPI.getProducts();
+        const related=products.filter(item=>item.category===product.category&&item.id!==product.id).slice(0,4);
+        box.replaceChildren(...related.map(createProductCard));
+        if(!related.length)box.textContent='Chưa có sản phẩm liên quan.';
+    }catch(error){showError(box,error,()=>loadRelatedProducts(product));}
+}
