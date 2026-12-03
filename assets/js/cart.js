@@ -7,7 +7,7 @@ const Cart = {
         try {
             const value = JSON.parse(localStorage.getItem(SHOP_CONFIG.cartKey) || "[]");
             if (!Array.isArray(value)) return [];
-            return value.filter(item => item && typeof item.name === "string" && Number.isFinite(item.price) && item.price >= 0 && Number.isInteger(item.qty) && item.qty > 0)
+            return value.filter(item => item && typeof item.name === "string" && Number.isFinite(item.price) && item.price >= 0 && Number.isInteger(item.qty) && item.qty > 0 && item.qty <= 99)
                 .map(item => ({ ...item, image: safeImage(item.image), currency: item.currency === "USD" ? "USD" : "VND",
                     maxQty: Number.isInteger(item.maxQty) && item.maxQty > 0 ? Math.min(item.maxQty, 99) : 99,
                     qty: Math.min(item.qty, 99) }));
@@ -18,7 +18,12 @@ const Cart = {
         this.updateBadge();
     },
     add(product, quantity) {
-        const max = product.maxQty || 99;
+        if (!product || typeof product.name !== "string" || !product.name.trim() || !Number.isFinite(product.price) || product.price < 0 || !["USD", "VND"].includes(product.currency)) {
+            throw new Error("Thông tin sản phẩm chưa hợp lệ.");
+        }
+        // 0 là hết hàng, không dùng || 99 vì sẽ biến stock 0 thành còn hàng.
+        const max = Math.min(product.maxQty ?? 99, 99);
+        if (!Number.isInteger(max) || max < 1) throw new Error("Sản phẩm đã hết hàng.");
         if (!Number.isInteger(quantity) || quantity < 1 || quantity > max) throw new Error("Số lượng không hợp lệ.");
         const cart = this.read();
         const existing = cart.find(item => item.currency === product.currency &&

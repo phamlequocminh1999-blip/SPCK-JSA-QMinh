@@ -5,7 +5,20 @@ chi tiết, nên thầy giữ nguồn DummyJSON và giao diện đỏ/đen, ch�
 form và bước xác nhận để em đi hết được một đơn demo.
 Code vẫn dùng hàm JavaScript, DOM, fetch và localStorage, không cần framework.
 
-NHỮNG CHỖ THẦY ĐÃ XEM VÀ CHỈNH
+NHỮNG CHỖ THẦY CHỈNH TIẾP Ở BẢN HIỆN TẠI
+
+- api.js kiểm tra cả kiểu dữ liệu và giá trị stock, không nhận tồn kho âm/sai kiểu.
+- cart.js chặn sản phẩm có maxQty bằng 0. Trước đó dùng || 99 nên 0 có thể bị
+  hiểu thành giá trị mặc định; thầy đổi sang xử lý rõ trường hợp hết hàng.
+- Số lượng tối đa 99 được kiểm tra thống nhất, không lưu số vượt giới hạn rồi
+  âm thầm làm tròn khi đọc giỏ.
+- products.js khóa tìm/lọc/sắp xếp trong lúc tải hoặc lỗi. Các nút không render
+  mảng cũ đè lên thông báo API; tải lại thành công mới mở các bộ lọc.
+- auth.js lọc tài khoản thiếu tên/email/mật khẩu để phiên không bị thiếu dữ liệu.
+- contact.js kiểm tra chủ đề phải có trong danh sách lựa chọn.
+- Giữ các luồng đã có; buổi này tập trung API và validate, không thêm bước đặt đơn.
+
+CÁC PHẦN ĐÃ CÓ VÀ ĐANG DÙNG
 
 assets/js/api.js và detail.js
 - Danh sách/chi tiết vẫn dùng laptops và mobile-accessories.
@@ -65,21 +78,24 @@ config -> api -> ui -> products -> detail -> cart -> checkout -> orders.
 PC mẫu: data/pc-demo.json -> storage.fetchDemoPCs -> pcs/app -> cart.
 Tài khoản: storage -> auth -> các form trong login.html.
 
-BUỔI TIẾP THEO — TỰ CHẠY MỘT ĐƠN DEMO
+BUỔI TIẾP THEO — HIỂU API VÀ VALIDATE
 
-1. Đăng ký email demo, thử email trùng khác hoa/thường và xác nhận mật khẩu sai.
-2. Đăng nhập sai rồi đúng, chỉ ra dữ liệu công khai trong qmc_current_user.
-3. Tìm/lọc/sắp xếp laptop hoặc phụ kiện, mở chi tiết và sản phẩm liên quan.
-4. Thử số lượng 0, âm, lẻ, vượt stock rồi thêm hợp lệ.
-5. Thêm một PC mẫu và mở giỏ: giải thích nguồn nào là API, nguồn nào là JSON local.
-6. Chỉ ra vì sao tổng USD và VND không được cộng thành một số tiền.
-7. Checkout: thử tên toàn khoảng trắng, sai điện thoại và địa chỉ quá ngắn.
-8. Xác nhận hợp lệ, xem lịch sử và refresh; form sai phải giữ nguyên giỏ.
-9. Thử giỏ trống, mất mạng và nút kiểm tra lại dữ liệu.
+1. Mở Network, chỉ ra hai request danh mục và request chi tiết theo ID.
+2. Tìm/lọc/sắp xếp rồi mở chi tiết, refresh và kiểm tra đúng ID.
+3. Thử mất mạng và nút thử lại: thông báo lỗi còn rõ, bộ lọc chưa được dùng
+   khi không có dữ liệu hợp lệ.
+4. Thử số lượng 0, âm, lẻ, vượt stock và sản phẩm hết hàng; giỏ không được
+   báo đã thêm thành công khi số lượng không hợp lệ.
+5. Thêm một PC mẫu và giải thích JSON local khác API internet ở điểm nào.
+6. Chỉ ra vì sao USD và VND phải tính riêng, không tự cộng thành một số tiền.
+7. Thử xác nhận mật khẩu sai, email trùng hoa/thường và tên toàn dấu cách.
+8. Thử form liên hệ sai email, nội dung ngắn hoặc chủ đề không hợp lệ.
+9. Tự chỉ ra file cần xem khi một thao tác có lỗi, không chỉ chụp giao diện.
 
-Output: em trình bày được danh sách -> chi tiết -> giỏ -> xác nhận -> lịch sử,
-giải thích được ID, response.ok, find/filter, JSON.parse/JSON.stringify
-và vì sao phải lấy lại giá/stock trước khi xác nhận.
+Output: em trình bày được danh sách -> chi tiết -> giỏ, giải thích nguồn dữ liệu,
+response.ok, find/filter, JSON.parse/JSON.stringify và cách chặn dữ liệu nhập sai.
+Phần xác nhận/lịch sử đơn đang có có thể giữ để tham khảo; buổi này không giao
+thêm bước đặt đơn hay chức năng mới.
 
 LƯU Ý
 

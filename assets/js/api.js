@@ -18,6 +18,7 @@ const ShopAPI = (() => {
     function validate(product) {
         if (!product || !Number.isInteger(product.id) || typeof product.title !== "string" ||
             !Number.isFinite(product.price) || product.price < 0 ||
+            !Number.isInteger(product.stock) || product.stock < 0 ||
             !Object.hasOwn(SHOP_CONFIG.categories, product.category)) {
             throw new Error("Sản phẩm không hợp lệ hoặc nằm ngoài danh mục của trang.");
         }

@@ -43,3 +43,11 @@ GIẢI THÍCH VỚI HỌC SINH
 Key đang dùng: qmc_cart_items, qmc_users, qmc_current_user, qmc_orders, qmc_messages.
 Chỉ dùng thông tin và mật khẩu giả, chưa có backend/thanh toán/giao hàng.
 Đọc NOTE_REVIEW_CUA_THAY.txt để làm từng bước trong buổi thực hành tiếp theo.
+
+PHẦN CHỈNH TIẾP CẦN CHÚ Ý
+
+- Stock 0 là hết hàng: không dùng stock || 99 vì 0 sẽ bị thay bằng 99.
+- Bộ lọc danh sách chỉ mở khi API đã có dữ liệu hợp lệ.
+- users sai cấu trúc không được tạo phiên thiếu tên/email.
+- Buổi tiếp theo tập trung giải thích API và tự thử validate. Không cần thêm
+  bước đặt đơn; các trang xác nhận/lịch sử đã có giữ để tham khảo.

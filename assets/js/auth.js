@@ -7,7 +7,7 @@ function readDemoUsers() {
     try { value = JSON.parse(localStorage.getItem(SHOP_CONFIG.usersKey) || "[]"); }
     catch { throw new Error("Dữ liệu tài khoản bị lỗi. Hãy kiểm tra key qmc_users."); }
     if (!Array.isArray(value)) throw new Error("Dữ liệu tài khoản lỗi. Hãy kiểm tra key qmc_users.");
-    return value.filter(user => user && typeof user.email === "string" && typeof user.password === "string");
+    return value.filter(user => user && typeof user.name === "string" && user.name.trim() && typeof user.email === "string" && typeof user.password === "string");
 }
 
 function initAuth() {
