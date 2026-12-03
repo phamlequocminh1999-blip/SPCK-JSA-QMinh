@@ -5,8 +5,11 @@ const productList = document.getElementById("product-list");
 const productStatus = document.getElementById("product-status");
 let products = [];
 let activeCategory = "all";
+let productsReady = false;
+let productsLoading = false;
 
 function renderProducts() {
+    if (!productsReady) return;
     const keyword = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
     const sort = document.getElementById("sortSelect")?.value;
     let result = products.filter(product =>
@@ -19,11 +22,20 @@ function renderProducts() {
 }
 
 async function loadProducts() {
+    if (productsLoading) return;
+    productsLoading = true;
+    productsReady = false;
+    const controls = [...document.querySelectorAll('#searchInput, #sortSelect, [data-filter]')];
+    controls.forEach(control => { control.disabled = true; });
     productList.setAttribute("aria-busy", "true");
     productStatus.textContent = "Đang tải sản phẩm...";
-    try { products = await ShopAPI.getProducts(); renderProducts(); }
+    try { products = await ShopAPI.getProducts(); productsReady = true; renderProducts(); }
     catch (error) { productStatus.textContent = "Chưa tải được sản phẩm."; showError(productList, error, loadProducts); }
-    finally { productList.setAttribute("aria-busy", "false"); }
+    finally {
+        productsLoading = false;
+        productList.setAttribute("aria-busy", "false");
+        controls.forEach(control => { control.disabled = !productsReady; });
+    }
 }
 
 document.getElementById("searchInput")?.addEventListener("input", renderProducts);

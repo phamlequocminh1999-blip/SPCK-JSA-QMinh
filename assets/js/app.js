@@ -51,14 +51,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Chưa có backend nhận đơn: không báo đặt thành công hoặc xóa giỏ.
     document.getElementById('btnCheckout').textContent = 'Đặt hàng (demo)';
     document.getElementById('btnCheckout').addEventListener('click', () => {
-        showToast(Cart.read().length ? 'Giỏ demo chưa gửi đơn. Checkout là bài tập tiếp theo.' : 'Giỏ hàng đang trống.');
+        if(!Cart.read().length){showToast('Giỏ hàng đang trống.');return;}
+        location.href='checkout.html';
     });
-    document.querySelectorAll('.btn-add-cart').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('.btn-add-cart').forEach(button => button.addEventListener('click', async () => {
         const card = button.closest('.product-card');
         try {
-            Cart.add({ name: card.querySelector('.product-title').textContent.trim(),
-                price: Number(card.querySelector('.product-price').textContent.replace(/[^\d]/g, '')),
-                image: card.querySelector('img').getAttribute('src'), currency: 'VND' }, 1);
+            const name=card.querySelector('.product-title').textContent.trim();
+            const products=await fetchDemoPCs();
+            const pc=products.find(item=>item.name===name);
+            if(!pc)throw new Error('Không tìm thấy cấu hình PC demo.');
+            Cart.add(pc,1);
             showToast('Đã thêm cấu hình mẫu vào giỏ.');
         } catch (error) { showToast(error.message); }
     }));
@@ -69,13 +72,5 @@ document.addEventListener('DOMContentLoaded', () => {
         if (active) link.setAttribute('aria-current', 'page');
     });
     initAuth();
-    const contact = document.getElementById('contactForm');
-    contact?.addEventListener('submit', event => {
-        event.preventDefault();
-        if (!contact.reportValidity()) return;
-        if ([...contact.querySelectorAll('input,textarea')].some(input => !input.value.trim())) {
-            showToast('Vui lòng nhập đủ nội dung, không chỉ khoảng trắng.'); return;
-        }
-        showToast('Form hợp lệ. Bài demo chưa gửi tin nhắn đến cửa hàng.');
-    });
+    // Form liên hệ được xử lý trong contact.js.
 });

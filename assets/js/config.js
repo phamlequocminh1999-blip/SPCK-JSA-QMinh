@@ -7,5 +7,8 @@ const SHOP_CONFIG = {
     placeholder: "assets/images/product-placeholder.svg",
     cartKey: "qmc_cart_items",
     userKey: "qmc_current_user",
-    usersKey: "qmc_users"
+    usersKey: "qmc_users",
+    ordersKey: "qmc_orders",
+    // PC là dữ liệu quán demo, không phải laptop được đổi tên từ DummyJSON.
+    pcURL: "data/pc-demo.json"
 };
